@@ -71,49 +71,6 @@
     }
     .theme-toggle:hover { transform:translateY(-2px); border-color:var(--accent); }
     .nav-actions { justify-self:end; display:flex; align-items:center; gap:8px; }
-    html[data-liquid-glass="true"] header,
-    html[data-liquid-glass="true"] .theme-toggle,
-    html[data-liquid-glass="true"] .menu-toggle,
-    html[data-liquid-glass="true"] .mobile-theme-toggle,
-    html[data-liquid-glass="true"] .mac-window,
-    html[data-liquid-glass="true"] .card,
-    html[data-liquid-glass="true"] .contact,
-    html[data-liquid-glass="true"] .navlinks.open {
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      backdrop-filter: blur(28px) saturate(180%);
-      border-color: rgba(255,255,255,.28);
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.18),
-        0 12px 36px rgba(44,72,120,.16);
-    }
-    html[data-liquid-glass="true"] .navlinks.open {
-      background:rgba(20,29,53,.78);
-    }
-    html[data-theme="light"][data-liquid-glass="true"] .navlinks.open {
-      background:rgba(255,255,255,.78);
-    }
-    html[data-liquid-glass="true"] header {
-      background:rgba(11,16,32,.58);
-    }
-    html[data-theme="light"][data-liquid-glass="true"] header {
-      background:rgba(255,255,255,.68);
-    }
-    html[data-liquid-glass="true"] .mac-window,
-    html[data-liquid-glass="true"] .card,
-    html[data-liquid-glass="true"] .contact,
-    html[data-liquid-glass="true"] .theme-toggle,
-    html[data-liquid-glass="true"] .menu-toggle,
-    html[data-liquid-glass="true"] .mobile-theme-toggle {
-      background:rgba(20,29,53,.68);
-    }
-    html[data-theme="light"][data-liquid-glass="true"] .mac-window,
-    html[data-theme="light"][data-liquid-glass="true"] .card,
-    html[data-theme="light"][data-liquid-glass="true"] .contact,
-    html[data-theme="light"][data-liquid-glass="true"] .theme-toggle,
-    html[data-theme="light"][data-liquid-glass="true"] .menu-toggle,
-    html[data-theme="light"][data-liquid-glass="true"] .mobile-theme-toggle {
-      background:rgba(255,255,255,.72);
-    }
     .mobile-theme-toggle { display:none; }
     .menu-toggle {
       display:none; width:42px; height:42px; padding:0;
@@ -125,7 +82,6 @@
     h1 { font-size: clamp(3rem, 8vw, 5.8rem); line-height:1.08; margin:14px 0 20px; letter-spacing:-2px; }
     h1 span { background:linear-gradient(100deg,var(--accent),var(--accent2)); color:transparent; background-clip:text; }
     .intro { color:var(--muted); font-size:1.12rem; max-width:600px; }
-    .actions { display:flex; gap:14px; flex-wrap:wrap; margin-top:30px; }
     .btn { padding:11px 20px; border-radius:999px; border:1px solid var(--line); font-weight:700; transition:.2s; }
     .btn.primary { background:linear-gradient(100deg,var(--accent),var(--accent2)); color:#081020; border:0; }
     .btn:hover { transform:translateY(-3px); }
@@ -202,6 +158,23 @@
       overflow:hidden; border:1px solid rgba(255,255,255,.2); border-radius:20px;
       background:rgba(17,24,43,.88); box-shadow:0 35px 100px rgba(0,0,0,.42), 0 0 65px rgba(104,213,255,.09);
       backdrop-filter:blur(24px);
+      transform-origin: 96% 96%;
+    }
+    .mac-window.genie-out {
+      backdrop-filter: none;
+      will-change: transform, opacity;
+      animation: genieOut .52s cubic-bezier(.4, 0, .85, .6) forwards;
+      pointer-events: none;
+    }
+    @keyframes genieOut {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1, 1) skewX(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(24%, 28%, 0) scale(.02, .06) skewX(-24deg);
+        opacity: 0;
+      }
     }
     .mac-titlebar {
       height:52px; display:flex; align-items:center; justify-content:space-between; gap:10px;
@@ -305,7 +278,7 @@
         <a href="#interests">興趣</a>
         <a href="#skills">技能</a>
         <a href="devices.html">我的裝置</a>
-        <button class="mobile-theme-toggle" type="button" data-theme-toggle></button>
+        <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle></button>
       </div>
       <div class="nav-actions">
         <button class="theme-toggle" type="button" data-theme-toggle></button>
@@ -332,10 +305,6 @@
             <div class="hero-label">PERSONAL PROFILE</div>
             <h1>嗨，我是<br><span>王品程</span><b class="cursor" aria-hidden="true">_</b></h1>
             <p class="intro">一位喜歡探索科技、研究電腦硬體，也對程式設計與 3C 科技充滿好奇的學生。歡迎來到我的數位空間！</p>
-            <div class="actions">
-              <a class="btn primary" href="#about">探索我的資料 ↗</a>
-              <a class="btn" href="#interests">我的興趣</a>
-            </div>
           </div>
           <aside class="mac-side">
             <div class="side-caption">CURRENT USER</div>
@@ -419,10 +388,10 @@
 
     <section id="devices-preview">
       <h2 class="section-title">身邊的裝置</h2>
-           <div class="card devices-entry">
+      <div class="card devices-entry">
         <div class="devices-entry-copy">
           <h3>裝置與裝備庫</h3>
-     </div>
+        </div>
         <a class="btn primary" href="devices.html">前往我的裝置頁面 →</a>
       </div>
     </section>
@@ -445,7 +414,7 @@
         </div>
         <div class="skill">
           <div class="skill-head"><span>電子電路與數位邏輯</span><span>學習中</span></div>
-          <div class="bar"><span style="width: 20%"></span></div>
+          <div class="bar"><span style="width:20%"></span></div>
         </div>
         <div class="skill">
           <div class="skill-head"><span>手機與電腦硬體知識</span><span>持續累積</span></div>
@@ -473,23 +442,17 @@
     (function () {
       const root = document.documentElement;
       const buttons = document.querySelectorAll('[data-theme-toggle]');
-      const saved = localStorage.getItem('theme');
-      const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      const ua = navigator.userAgent || '';
-      const isIOSDevice = /iP(hone|ad|od)/.test(ua) ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      const iosVersionMatch = ua.match(/(?:CPU )?(?:iPhone )?OS (\d+)[_\.]/i) ||
-        ua.match(/iPad(?: OS)?\/(\d+)[_\.]/i);
-      const iosMajor = iosVersionMatch ? Number(iosVersionMatch[1]) : null;
-      const supportsBackdropFilter = typeof CSS !== 'undefined' && (
-        CSS.supports('-webkit-backdrop-filter', 'blur(28px)') ||
-        CSS.supports('backdrop-filter', 'blur(28px)')
-      );
-      const liquidGlassEnabled = supportsBackdropFilter && isIOSDevice &&
-        iosMajor !== null && iosMajor >= 26;
-      root.dataset.liquidGlass = String(liquidGlassEnabled);
-      root.dataset.iosVersion = iosMajor === null ? 'unknown' : String(iosMajor);
-      root.dataset.backdropFilter = String(supportsBackdropFilter);
+      let saved = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch (e) {}
+
+      let preferred = 'dark';
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          preferred = 'light';
+        }
+      } catch (e) {}
 
       function applyTheme(theme) {
         root.dataset.theme = theme;
@@ -505,28 +468,65 @@
       applyTheme(saved || preferred);
       buttons.forEach(function (button) {
         button.addEventListener('click', function () {
-        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-        applyTheme(next);
-        localStorage.setItem('theme', next);
+          const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+          applyTheme(next);
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
         });
       });
 
       const menuButton = document.querySelector('.menu-toggle');
       const navLinks = document.querySelector('.navlinks');
-      menuButton.addEventListener('click', function () {
-        const open = navLinks.classList.toggle('open');
-        menuButton.textContent = open ? '×' : '☰';
-        menuButton.setAttribute('aria-expanded', String(open));
-        menuButton.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
-        menuButton.setAttribute('title', open ? '關閉選單' : '開啟選單');
-      });
-      navLinks.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          navLinks.classList.remove('open');
-          menuButton.textContent = '☰';
-          menuButton.setAttribute('aria-expanded', 'false');
+      if (menuButton && navLinks) {
+        menuButton.addEventListener('click', function () {
+          const open = navLinks.classList.toggle('open');
+          menuButton.textContent = open ? '×' : '☰';
+          menuButton.setAttribute('aria-expanded', String(open));
+          menuButton.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+          menuButton.setAttribute('title', open ? '關閉選單' : '開啟選單');
         });
-      });
+        navLinks.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            navLinks.classList.remove('open');
+            menuButton.textContent = '☰';
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.setAttribute('aria-label', '開啟選單');
+            menuButton.setAttribute('title', '開啟選單');
+          });
+        });
+      }
+
+      const redDot = document.querySelector('.traffic-lights i:first-child');
+      const macWindow = document.querySelector('.mac-window');
+      if (redDot && macWindow) {
+        let clickCount = 0;
+        let resetTimer = null;
+        let isAnimating = false;
+
+        redDot.addEventListener('click', function () {
+          if (isAnimating) return;
+
+          clickCount += 1;
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            clickCount = 0;
+          }, 1200);
+
+          if (clickCount >= 5) {
+            clickCount = 0;
+            clearTimeout(resetTimer);
+            isAnimating = true;
+
+            macWindow.classList.add('genie-out');
+
+            setTimeout(function () {
+              macWindow.classList.remove('genie-out');
+              isAnimating = false;
+            }, 1500);
+          }
+        });
+      }
     })();
   </script>
 </body>
